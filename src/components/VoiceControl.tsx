@@ -20,7 +20,7 @@ export default function VoiceControl() {
   const { assistantOpen } = useUI();
   const openHelp = useCallback(() => setHelpOpen(true), []);
 
-  const run = useCommandRunner({ onHelp: openHelp, spoken: true });
+  const run = useCommandRunner({ onHelp: openHelp });
 
   const showFeedback = useCallback((fb: Feedback) => {
     setFeedback(fb);

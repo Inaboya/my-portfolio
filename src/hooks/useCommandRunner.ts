@@ -13,9 +13,9 @@ const links = {
  * Executes a command from voice or the command palette. Returns a short
  * human-readable confirmation (shown as feedback), or null if not understood.
  */
-export function useCommandRunner(handlers: { onHelp?: () => void; spoken?: boolean } = {}) {
+export function useCommandRunner(handlers: { onHelp?: () => void } = {}) {
   const ui = useUI();
-  const { onHelp, spoken = false } = handlers;
+  const { onHelp } = handlers;
 
   return useCallback(
     (cmd: VoiceCommand): string | null => {
@@ -56,7 +56,7 @@ export function useCommandRunner(handlers: { onHelp?: () => void; spoken?: boole
           return `Opening ${cmd.target === "github" ? "GitHub" : cmd.target === "linkedin" ? "LinkedIn" : "email"}`;
         case "assistant":
           ui.setPaletteOpen(false);
-          ui.openAssistant(cmd.question, { spoken });
+          ui.openAssistant(cmd.question);
           return cmd.question ? "Looking that up…" : "Opening questions";
         case "close":
           ui.closeAssistant();
@@ -72,6 +72,6 @@ export function useCommandRunner(handlers: { onHelp?: () => void; spoken?: boole
           return null;
       }
     },
-    [ui, onHelp, spoken],
+    [ui, onHelp],
   );
 }

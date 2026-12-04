@@ -6,10 +6,11 @@ type ProjectFilter = string; // "All" or a project tag
 type UIState = {
   assistantOpen: boolean;
   /** A question queued for the assistant (from voice or the palette). */
-  pendingQuestion: { text: string; spoken: boolean } | null;
+  /** Wrapped in an object so asking the same text twice is still a new request. */
+  pendingQuestion: { text: string } | null;
   paletteOpen: boolean;
   projectFilter: ProjectFilter;
-  openAssistant: (question?: string, opts?: { spoken?: boolean }) => void;
+  openAssistant: (question?: string) => void;
   closeAssistant: () => void;
   clearPendingQuestion: () => void;
   setPaletteOpen: (open: boolean) => void;
@@ -21,12 +22,12 @@ const UIContext = createContext<UIState | null>(null);
 
 export function UIProvider({ children }: { children: ReactNode }) {
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const [pendingQuestion, setPendingQuestion] = useState<{ text: string; spoken: boolean } | null>(null);
+  const [pendingQuestion, setPendingQuestion] = useState<{ text: string } | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<ProjectFilter>("All");
 
-  const openAssistant = useCallback((question?: string, opts?: { spoken?: boolean }) => {
-    if (question?.trim()) setPendingQuestion({ text: question.trim(), spoken: !!opts?.spoken });
+  const openAssistant = useCallback((question?: string) => {
+    if (question?.trim()) setPendingQuestion({ text: question.trim() });
     setAssistantOpen(true);
   }, []);
 

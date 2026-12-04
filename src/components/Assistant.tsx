@@ -10,6 +10,7 @@ import { primeVoices, speakText } from "../lib/voice";
 type Message = { role: "user" | "assistant"; content: string; related?: string[] };
 
 const STORAGE_KEY = "dm-ask-chat";
+const MUTE_KEY = "dm-ask-muted";
 const suggested = suggestedTopicIds.map((id) => getTopic(id)).filter((t): t is Topic => !!t);
 
 function loadHistory(): Message[] {
@@ -34,9 +35,14 @@ export default function Assistant() {
   const [messages, setMessages] = useState<Message[]>(loadHistory);
   const [input, setInput] = useState("");
   // The reply being "typed"; delivered after a short beat by the effect below.
-  const [pendingReply, setPendingReply] = useState<{ text: string; related: string[]; spoken: boolean } | null>(null);
+  const [pendingReply, setPendingReply] = useState<{ text: string; related: string[] } | null>(null);
   const thinking = pendingReply !== null;
-  const [speakReplies, setSpeakReplies] = useState(false);
+  // Answers are read aloud automatically; muting is remembered across visits.
+  const [speakReplies, setSpeakReplies] = useState(() => localStorage.getItem(MUTE_KEY) !== "1");
+  const speakRef = useRef(speakReplies);
+  useEffect(() => {
+    speakRef.current = speakReplies;
+  }, [speakReplies]);
   const [browseAll, setBrowseAll] = useState(false);
   const handledRef = useRef<object | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -61,20 +67,25 @@ export default function Assistant() {
     const timer = window.setTimeout(() => {
       setMessages((prev) => [...prev, { role: "assistant", content: pendingReply.text, related: pendingReply.related }]);
       setPendingReply(null);
-      if (speakReplies || pendingReply.spoken) speak(pendingReply.text);
+      if (speakRef.current) speak(pendingReply.text);
     }, 350);
     return () => window.clearTimeout(timer);
-  }, [pendingReply, speakReplies]);
+  }, [pendingReply]);
+
+  // Stop talking when the panel closes.
+  useEffect(() => {
+    if (!assistantOpen && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  }, [assistantOpen]);
 
   const send = useCallback(
-    (question: string, opts: { spoken?: boolean } = {}) => {
+    (question: string) => {
       const q = question.trim();
       if (!q || thinking) return;
       setMessages((prev) => [...prev, { role: "user", content: q }]);
       setInput("");
       setBrowseAll(false);
       const answer = answerQuestion(q);
-      setPendingReply({ text: answer.text, related: answer.related.map((t) => t.id), spoken: !!opts.spoken });
+      setPendingReply({ text: answer.text, related: answer.related.map((t) => t.id) });
     },
     [thinking],
   );
@@ -87,7 +98,7 @@ export default function Assistant() {
       handledRef.current = pendingQuestion;
       clearPendingQuestion();
       // oxlint-disable-next-line react/set-state-in-effect
-      send(pendingQuestion.text, { spoken: pendingQuestion.spoken });
+      send(pendingQuestion.text);
     }
   }, [assistantOpen, pendingQuestion, thinking, clearPendingQuestion, send]);
 
@@ -107,7 +118,7 @@ export default function Assistant() {
 
   const dictate = () => {
     if (speech.listening) return speech.stop();
-    speech.listen((t) => send(t, { spoken: true }));
+    speech.listen((t) => send(t));
   };
 
   const reset = () => {
@@ -163,12 +174,14 @@ export default function Assistant() {
           {canSpeak && (
             <button
               onClick={() => {
-                if (speakReplies) window.speechSynthesis.cancel();
-                setSpeakReplies((s) => !s);
+                const next = !speakReplies;
+                if (!next) window.speechSynthesis.cancel();
+                localStorage.setItem(MUTE_KEY, next ? "0" : "1");
+                setSpeakReplies(next);
               }}
               aria-pressed={speakReplies}
-              aria-label={speakReplies ? "Stop reading replies aloud" : "Read replies aloud"}
-              title={speakReplies ? "Reading replies aloud" : "Read replies aloud"}
+              aria-label={speakReplies ? "Mute spoken answers" : "Unmute spoken answers"}
+              title={speakReplies ? "Answers are read aloud — click to mute" : "Muted — click to read answers aloud"}
               className={`rounded p-2 hover:bg-white/5 hover:text-text ${speakReplies ? "text-green" : ""}`}
             >
               {speakReplies ? <Volume2 size={16} /> : <VolumeX size={16} />}
