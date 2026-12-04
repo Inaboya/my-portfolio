@@ -12,22 +12,20 @@ export default function Ticker() {
       {/* Marquee Track */}
       <div className="animate-ticker flex w-max items-center gap-8 hover:[animation-play-state:paused]">
         {items.map((stat, i) => {
-          const isNegative = stat.value.startsWith("-");
-          const isPositive = stat.value.startsWith("+");
+          // Every delta on the tape is an improvement (a cut load time is good),
+          // so signed values read green; absolute figures read amber.
+          const isDelta = /^[-+]/.test(stat.value);
 
           return (
             <div
               key={`${stat.label}-${i}`}
+              aria-hidden={i >= tickerStats.length}
               className="flex items-center gap-3 whitespace-nowrap font-mono text-xs transition-colors duration-150 hover:opacity-80"
             >
               {/* Value Pill Badge */}
               <span
                 className={`rounded border px-2 py-0.5 font-semibold text-[11px] ${
-                  isNegative
-                    ? "border-red-500/30 bg-red-500/10 text-red-400"
-                    : isPositive
-                    ? "border-green/30 bg-green/10 text-green"
-                    : "border-amber/30 bg-amber/10 text-amber"
+                  isDelta ? "border-green/30 bg-green/10 text-green" : "border-amber/30 bg-amber/10 text-amber"
                 }`}
               >
                 {stat.value}

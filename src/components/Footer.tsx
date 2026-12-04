@@ -2,7 +2,7 @@ import { profile } from "../data";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line/60 bg-gradient-to-b from-transparent to-white/[0.01]">
+    <footer id="contact" className="scroll-mt-16 border-t border-line/60 bg-gradient-to-b from-transparent to-white/[0.01]">
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         {/* Main CTA Section */}
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
@@ -15,17 +15,16 @@ export default function Footer() {
               Let's build something that ships.
             </h2>
             <p className="mt-3 text-sm md:text-base leading-relaxed text-muted">
-              Open to senior full-stack and fintech engineering roles —
-              remote or Lagos-based.
+              {profile.availability}
             </p>
           </div>
 
           {/* Primary Action Button */}
           <a
-            href={`mailto:${profile.email || "momohdavid21@gmail.com"}`}
+            href={`mailto:${profile.email}`}
             className="group relative inline-flex w-fit items-center gap-3 overflow-hidden rounded bg-green px-6 py-3.5 font-mono text-sm font-semibold text-ink transition-all duration-200 hover:bg-green/90 hover:shadow-[0_0_20px_rgba(34,197,94,0.25)] active:scale-[0.98]"
           >
-            <span>{profile.email || "momohdavid21@gmail.com"}</span>
+            <span>{profile.email}</span>
             <span className="transition-transform duration-200 group-hover:translate-x-1">
               →
             </span>
@@ -35,7 +34,7 @@ export default function Footer() {
         {/* Bottom Metadata & Links Bar */}
         <div className="mt-16 flex flex-col gap-4 border-t border-line/60 pt-8 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2 text-muted">
-            <span className="font-medium text-text">{profile.name}</span>
+            <span className="font-medium text-text">© {new Date().getFullYear()} {profile.name}</span>
             <span className="text-line">•</span>
             <span>{profile.location}</span>
             <span className="text-line">•</span>

@@ -1,21 +1,23 @@
 import { skillGroups } from "../data";
-import { SectionHeading } from "./Experience";
+import SectionHeading from "./SectionHeading";
+import Reveal from "./Reveal";
 
 export default function Skills() {
   return (
-    <section id="watchlist" className="border-y border-line/60 bg-panel/30">
+    <section id="watchlist" className="scroll-mt-16 border-y border-line/60 bg-panel/30">
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-        <SectionHeading eyebrow="02 / Watchlist" title="Stack coverage" />
-        <p className="mb-12 max-w-2xl text-sm md:text-base text-muted">
-          What's actively used in production, grouped the way a watchlist
-          groups instruments by sector.
-        </p>
+        <SectionHeading
+          eyebrow="02 / Watchlist"
+          title="Stack coverage"
+          intro="What's actively used in production, grouped the way a watchlist groups instruments by sector."
+        />
 
         {/* Watchlist Grid */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {skillGroups.map((group) => (
-            <div
+          {skillGroups.map((group, i) => (
+            <Reveal
               key={group.label}
+              delay={(i % 3) * 70}
               className="group flex flex-col justify-between rounded border border-line/60 bg-ink/90 p-6 transition-all duration-200 hover:border-amber/40 hover:bg-ink hover:shadow-[0_4px_20px_rgba(0,0,0,0.3)]"
             >
               <div>
@@ -47,7 +49,7 @@ export default function Skills() {
                 <span>SECTOR // ACTIVE</span>
                 <span className="text-green/70">● LIVE</span>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -24,3 +24,6 @@ yarn-error.log*
 
 .vercel
 yarn.lock
+
+# local secrets
+.env

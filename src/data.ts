@@ -1,30 +1,45 @@
+// All site content, taken from David's résumé. Edit this file to update the
+// page, voice navigation, the command palette and the "Ask about David" panel.
+
 export const profile = {
   name: "David Momoh",
   role: "Senior Full-Stack Engineer",
   location: "Lagos, Nigeria",
+  timezone: "UTC+1",
   phone: "+234 810 604 2495",
   email: "momohdavid21@gmail.com",
   linkedin: "linkedin.com/in/david-momoh-17ab3518b",
   github: "github.com/Inaboya",
-  site: "david.dev",
+  site: "david-momoh.vercel.app",
+  availability:
+    "Open to remote senior full-stack roles — Lagos-based (UTC+1) with full overlap with UK and European business hours.",
   summary:
-    "Senior Full-Stack Engineer with 5+ years building production systems in fintech, agritech, and Web3. Currently leading redevelopment of NASD PLC's trading platforms (React, Node.js, TypeScript, AWS), migrating 15+ legacy modules with measurable gains in performance and reliability. Comfortable owning a system end-to-end — infrastructure, API design, and frontend.",
+    "Senior Full-Stack Engineer with 6+ years building production systems end-to-end — infrastructure, APIs, and frontend — in capital markets, fintech, agritech, and Web3. At NASD PLC, Nigeria's OTC securities exchange, I lead platform modernization in React, Node.js, TypeScript, and AWS: migrating 15+ legacy trading-platform modules and shipping products used by 5,000+ investors.",
 };
 
 export const tickerStats = [
-  { label: "Page load cut", value: "-35%" },
-  { label: "Donation pipeline uptime", value: "99.9%" },
-  { label: "API reliability gain", value: "+30%" },
-  { label: "Feature rollout time", value: "-40%" },
-  { label: "Years in production", value: "5+" },
+  { label: "Years in production", value: "6+" },
   { label: "Legacy modules migrated", value: "15+" },
+  { label: "Active investors served", value: "5,000+" },
+  { label: "Data Portal daily users", value: "1,000+" },
+  { label: "Donation pipeline uptime", value: "99.9%" },
   { label: "Mandate forms / yr", value: "50K+" },
-  { label: "Daily active investors", value: "5,000+" },
+  { label: "Potential investments facilitated", value: "$2M+" },
+  { label: "Farmers & stakeholders connected", value: "2,000+" },
+  { label: "Developers mentored", value: "15+" },
+];
+
+export const heroStats = [
+  { value: 6, suffix: "+", label: "Years shipping production" },
+  { value: 15, suffix: "+", label: "Legacy modules modernized" },
+  { value: 5000, suffix: "+", label: "Investors on his products" },
+  { value: 99.9, suffix: "%", label: "Uptime on live pipelines" },
 ];
 
 export type Experience = {
   ticker: string;
   company: string;
+  companyNote?: string;
   role: string;
   location: string;
   start: string;
@@ -36,7 +51,8 @@ export const experience: Experience[] = [
   {
     ticker: "$NASD",
     company: "NASD PLC",
-    role: "Senior Fullstack Engineer",
+    companyNote: "OTC Securities Exchange",
+    role: "Senior Full-Stack Engineer",
     location: "Lagos, Nigeria",
     start: "Dec 2023",
     end: "Present",
@@ -44,87 +60,97 @@ export const experience: Experience[] = [
       {
         label: "Platform Modernization",
         detail:
-          "Led migration of 15+ legacy modules across NASD's web and mobile trading platforms to React, TypeScript, and Node.js, cutting page load times by 35%.",
+          "Led migration of 15+ legacy modules across NASD's web and mobile trading platforms to React, TypeScript, and Node.js, improving load performance.",
+      },
+      {
+        label: "Trading & Market Data Products",
+        detail:
+          "Built and maintains the NASD Mobile App (React Native) for 5,000+ active investors and the Data Portal serving 1,000+ daily users with 10+ years of market history.",
+      },
+      {
+        label: "Capital Markets Workflows",
+        detail:
+          "Building commercial paper issuance (program, series, and tranche hierarchy), admin trade-report exports, and invoicing with multi-stage review by legal, finance, and executive approvers.",
       },
       {
         label: "Crowdfunding Platform",
         detail:
-          "Built NASD's multi-level crowdfunding product end-to-end (React, Vite, TypeScript, Node.js), including a real-time donation-tracking pipeline running at 99.9% uptime and a media pipeline that cut processing time by 40%.",
+          "Built NASD's multi-level crowdfunding product end-to-end (React, Vite, TypeScript, Node.js), including a real-time donation-tracking pipeline running at 99.9% uptime.",
       },
       {
-        label: "Enterprise Solutions",
+        label: "Shared Services",
         detail:
-          "Built shared APIs and microservices powering the Mobile App, Private Market Platform, and Data Portal, improving reliability by 30% and cutting data-processing time by 25%.",
+          "Built shared APIs and microservices powering the Mobile App, Private Market Platform, and Data Portal, reducing data-processing time across teams.",
       },
       {
         label: "Technical Leadership",
         detail:
-          "Introduced CI/CD pipelines, code-review standards, and a shared component library adopted across 3 engineering teams, cutting feature rollout time by 40%.",
+          "Introduced CI/CD pipelines, code-review standards, and a shared component library adopted by 3 engineering teams, shortening feature rollout time.",
       },
     ],
   },
   {
     ticker: "$VLCD",
     company: "ValucideTech",
-    role: "Senior Fullstack Engineer",
+    role: "Senior Full-Stack Engineer",
     location: "Lagos, Nigeria (Remote)",
     start: "Jun 2023",
     end: "Dec 2023",
     bullets: [
       {
-        label: "Revenue Analytics Platform",
-        detail:
-          "Built \"247Comcare Revenue Reports\" (React, Node.js, MongoDB), a real-time dashboard giving department heads live revenue visibility, contributing to a reported 60% increase in revenue.",
-      },
-      {
         label: "Gamification Product",
         detail:
-          "Built \"Scratch and Play,\" a rewards platform with a randomized prize engine processing 100K+ daily interactions and a 70% user retention rate.",
+          "Built \"Scratch and Play,\" a rewards platform with a randomized prize engine processing 10K+ daily interactions at 70% user retention.",
       },
       {
         label: "System Architecture",
         detail:
-          "Introduced event-driven microservices and Redis caching, cutting API response times by 50% and supporting 5x traffic growth.",
+          "Introduced event-driven microservices and Redis caching to cut API response times and support traffic growth.",
+      },
+      {
+        label: "Revenue Analytics",
+        detail:
+          "Built a real-time revenue dashboard (React, Node.js, MongoDB) giving department heads live visibility into performance.",
       },
     ],
   },
   {
     ticker: "$RNFL",
     company: "Renbee & Fern Life",
-    role: "Contract Software Engineer — UK Clients",
+    role: "Contract Software Engineer",
     location: "London, UK (Remote)",
     start: "Mar 2023",
     end: "Jun 2023",
     bullets: [
       {
-        label: "Web3 Platform Overhaul (Renbee)",
+        label: "Web3 Platform Rebuild (Renbee)",
         detail:
-          "Led a full rebuild of a legacy platform into a component-driven, Web3-enabled application, adding wallet connectivity and smart-contract interactions via ethers.js for 500+ daily active users.",
+          "Led a full rebuild of a legacy platform into a component-driven, Web3-enabled application with wallet connectivity and smart-contract interactions (ethers.js) for 500+ daily active users.",
       },
       {
-        label: "Product API Development (Fern Life)",
+        label: "Product APIs (Fern Life)",
         detail:
-          "Designed and shipped 12+ RESTful APIs (React, Node.js, NestJS) for product customization and third-party integrations, including virtual room visualization and payment gateways.",
+          "Designed and shipped 12+ REST APIs (Node.js, NestJS) for product customization and third-party integrations, including virtual room visualization and payment gateways.",
       },
     ],
   },
   {
     ticker: "$RLAF",
     company: "Releaf Africa",
-    role: "Fullstack Engineer",
+    role: "Full-Stack Engineer",
     location: "Lagos, Nigeria",
     start: "Apr 2022",
     end: "Feb 2023",
     bullets: [
       {
-        label: "Geospatial Platform",
-        detail:
-          "Built a data-driven mapping tool (Vue.js, NestJS, ArcGIS) that improved field-operations efficiency by 38%.",
-      },
-      {
         label: "SALT Logistics Platform",
         detail:
-          "Built a USSD-based logistics platform connecting 2,000+ stakeholders and smallholder farmers, deployed on AWS with 99.5% uptime through peak harvest season.",
+          "Built a USSD-based sourcing and logistics platform connecting 2,000+ stakeholders and smallholder farmers, deployed on AWS at 99.5% uptime through peak harvest season.",
+      },
+      {
+        label: "Geospatial Platform",
+        detail:
+          "Built a mapping and spatial-analytics tool (Vue.js, NestJS, ArcGIS) that helped field agents choose optimal factory locations.",
       },
     ],
   },
@@ -144,7 +170,7 @@ export const experience: Experience[] = [
       {
         label: "Code Quality",
         detail:
-          "Introduced automated testing (Jest, Supertest) and code review processes that cut production bugs by 40%.",
+          "Introduced automated testing (Jest, Supertest) and code-review processes that cut production bugs.",
       },
     ],
   },
@@ -157,56 +183,29 @@ export const experience: Experience[] = [
     end: "Sep 2020",
     bullets: [
       {
-        label: "Database Optimization",
+        label: "APIs & Databases",
         detail:
-          "Optimized PostgreSQL, MySQL, and MongoDB backends, improving query performance by 60% and cutting server costs by 25%.",
-      },
-      {
-        label: "API Development",
-        detail:
-          "Built RESTful APIs handling 10K+ daily requests with sub-100ms response times through efficient indexing.",
+          "Built REST APIs handling 10K+ daily requests at sub-100ms response times, and tuned PostgreSQL, MySQL, and MongoDB indexing to cut server costs.",
       },
     ],
   },
 ];
 
 export const skillGroups = [
-  {
-    label: "Languages",
-    items: ["JavaScript/TypeScript", "Python", "PHP", "SQL"],
-  },
+  { label: "Languages", items: ["TypeScript", "JavaScript", "Python", "PHP", "SQL"] },
   {
     label: "Frontend",
     items: ["React", "Next.js", "React Native", "Vue.js", "Redux", "Zustand", "TanStack Query", "TailwindCSS", "Shadcn/UI"],
   },
   {
     label: "Backend",
-    items: ["Node.js", "Express", "NestJS", "Laravel", "FastAPI", "REST APIs", "GraphQL", "Microservices"],
+    items: ["Node.js", "Express", "NestJS", "Laravel", "REST", "GraphQL", "Microservices", "Event-Driven Architecture", "Message Queues"],
   },
-  {
-    label: "Cloud & DevOps",
-    items: ["AWS (EC2, S3, Lambda, RDS, ECS)", "GCP", "Docker", "Kubernetes", "Terraform", "CI/CD (GitHub Actions, GitLab)"],
-  },
-  {
-    label: "AI & Machine Learning",
-    items: ["OpenAI APIs", "Google Gemini", "RAG", "Vector Search (pgvector)", "Prompt Engineering"],
-  },
-  {
-    label: "Database",
-    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch", "Cassandra"],
-  },
-  {
-    label: "Architecture",
-    items: ["Event-Driven", "Message Queues (Kafka, Pub/Sub)", "Data Pipelines", "Domain-Driven Design"],
-  },
-  {
-    label: "Blockchain",
-    items: ["ethers.js", "Web3.js", "Smart Contract Integration"],
-  },
-  {
-    label: "Tools",
-    items: ["Git", "Postman", "Jira", "Firebase", "Heroku", "Vite", "Webpack"],
-  },
+  { label: "Cloud & DevOps", items: ["AWS (EC2, S3, Lambda, RDS, ECS)", "Docker", "CI/CD (GitHub Actions, GitLab CI)"] },
+  { label: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch"] },
+  { label: "AI", items: ["OpenAI APIs", "Gemini APIs", "RAG", "Vector Search"] },
+  { label: "Web3", items: ["ethers.js", "Web3.js", "Smart Contract Integration"] },
+  { label: "Testing & Tools", items: ["Jest", "Supertest", "Git", "Postman", "Jira", "Firebase", "Vite", "Webpack"] },
 ];
 
 export type Project = {
@@ -222,47 +221,39 @@ export const projects: Project[] = [
     name: "NASD Mobile App",
     stack: "React Native, TypeScript, Node.js, MongoDB, MySQL",
     description:
-      "Cross-platform OTC securities trading app with real-time market data, portfolio tracking, and secure authentication for 5,000+ active investors.",
-    tag: "Fintech",
+      "OTC securities trading app with real-time market data, portfolio tracking, and secure authentication, used by 5,000+ active investors.",
+    tag: "Capital Markets",
     url: "https://play.google.com/store/apps/details?id=com.nasd",
   },
   {
     name: "NASD Data Portal",
     stack: "React, TypeScript, Node.js, Express, MongoDB",
     description:
-      "Enterprise data archive with 10+ years of market history, price trends, and corporate action tracking, serving 1,000+ daily users.",
-    tag: "Fintech",
+      "Market data archive with 10+ years of price trends and corporate-action tracking, serving 1,000+ daily users.",
+    tag: "Capital Markets",
     url: "https://app.nasdng.com/",
   },
   {
     name: "E-Mandate Portal",
-    stack: "PHP, Laravel, MySQL, Bootstrap",
+    stack: "PHP, Laravel, MySQL",
     description:
-      "Automated dividend payment system linking BVN to stockbroker accounts, reducing unclaimed dividends by 60% and processing 50,000+ mandate forms annually.",
+      "Automated dividend-payment system linking BVN to stockbroker accounts, processing 50,000+ mandate forms a year.",
     tag: "Fintech",
     url: "https://nasdotcng.com/e_mandate/",
   },
   {
     name: "NASDeP",
-    stack: "PHP, Laravel, MySQL, Bootstrap",
+    stack: "PHP, Laravel, MySQL",
     description:
-      "Enterprise discovery platform connecting SMEs with accredited investors via a verified business data repository, facilitating $2M+ in potential investments.",
+      "Discovery platform connecting SMEs with accredited investors through verified business data, facilitating $2M+ in potential investments.",
     tag: "Fintech",
     url: "https://nasdep.com/",
-  },
-  {
-    name: "Geospatial Mapping Platform",
-    stack: "Vue.js, NestJS, MongoDB, ArcGIS",
-    description:
-      "Real-time spatial analytics tool helping field agents identify optimal factory locations.",
-    tag: "Agritech",
-    url: "https://site.releaf.ng/",
   },
   {
     name: "SALT (Sourcing & Logistics Tool)",
     stack: "Vue.js, Node.js, NestJS, MongoDB, AWS",
     description:
-      "Digital platform connecting 2,000+ stakeholders with smallholder farmers via USSD technology.",
+      "USSD-based sourcing and logistics platform connecting 2,000+ stakeholders and smallholder farmers, at 99.5% uptime through peak harvest.",
     tag: "Agritech",
     url: "https://salt.releaf.ng/",
   },
@@ -270,50 +261,50 @@ export const projects: Project[] = [
     name: "Scratch and Play",
     stack: "React, Node.js, MongoDB, TailwindCSS",
     description:
-      "Gamified rewards platform processing 10K+ daily interactions with a 70% user retention rate.",
+      "Gamified rewards platform with a randomized prize engine processing 10K+ daily interactions at 70% user retention.",
     tag: "Product",
     url: "https://scratchandplayng.com",
   },
   {
     name: "247Comcare Revenue Reports",
     stack: "React, Node.js, MongoDB, Express",
-    description:
-      "Real-time analytics dashboard providing revenue insights across departments.",
+    description: "Real-time revenue dashboard giving department heads live visibility into performance.",
     tag: "Product",
     url: "https://reports.247comcare.com/",
   },
 ];
 
-export const certifications = [
-  {
-    label: "AWS Certified Developer Associate (DVA-C02)",
-    meta: "In Progress · Udemy",
-    group: "Cloud",
-  },
-  {
-    label: "Generative AI for Node.js: OpenAI, LangChain, TypeScript",
-    meta: "Udemy",
-    group: "AI/ML",
-  },
-  {
-    label: "Software Architecture & Design of Modern Large-Scale Systems",
-    meta: "Udemy",
-    group: "Architecture",
-  },
+export const courses = [
+  { label: "AWS Certified Developer – Associate (DVA-C02)", meta: "Exam prep" },
+  { label: "Generative AI for Node.js: OpenAI, LangChain, TypeScript", meta: "Udemy" },
+  { label: "Software Architecture & Design of Modern Large-Scale Systems", meta: "Udemy" },
 ];
 
 export const publications = [
   {
     title: "How to Perform a Rollback in MongoDB",
-    meta: "Medium · Nov 2025 · 5,000+ reads",
+    meta: "Medium · Nov 2025",
+    url: "https://medium.com/p/27406a50c6a2",
   },
 ];
 
-export const community =
-  "Mentored 15+ junior developers through Decagon and NASD's internal training programs.";
+export const community = "Mentored 15+ junior developers through Decagon and NASD's internal training programs.";
 
 export const education = {
-  school: "University of Benin, Edo State, Nigeria",
+  school: "University of Benin, Nigeria",
   degree: "B.Sc. Animal and Environmental Biology",
-  years: "2013 – 2017",
+  years: "2017",
+  note: "Moved into software engineering through Decagon's technical fellowship (2020).",
 };
+
+/** Page sections, in order. Drives the nav, voice navigation and command palette. */
+export const sections = [
+  { id: "top", label: "Home", aliases: ["home", "top", "start", "intro", "beginning", "hero"] },
+  { id: "log", label: "Experience", aliases: ["experience", "log", "trade log", "work history", "career", "jobs", "roles", "employment"] },
+  { id: "watchlist", label: "Skills", aliases: ["skills", "skill", "stack", "watchlist", "tech", "technologies", "tools"] },
+  { id: "positions", label: "Projects", aliases: ["projects", "project", "positions", "portfolio", "work", "apps", "products"] },
+  { id: "profile", label: "Profile", aliases: ["profile", "courses", "certifications", "education", "publications", "writing", "learning"] },
+  { id: "contact", label: "Contact", aliases: ["contact", "footer", "bottom", "get in touch", "reach out", "hire"] },
+] as const;
+
+export type SectionId = (typeof sections)[number]["id"];
