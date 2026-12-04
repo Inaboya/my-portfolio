@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, AtSign, CornerDownLeft, ExternalLink, Filter, MessageCircleQuestion, Mic, Search } from "lucide-react";
+import { ArrowRight, AtSign, CalendarClock, Download, CornerDownLeft, ExternalLink, Filter, MessageCircleQuestion, Mic, Search } from "lucide-react";
 import { projects, sections } from "../data";
 import { useUI } from "../context/UIContext";
 import { useCommandRunner } from "../hooks/useCommandRunner";
@@ -25,6 +25,8 @@ const baseItems: Item[] = [
     cmd: { type: "filter", tag } as VoiceCommand,
   })),
   { id: "assistant", label: "Ask a question about David", hint: "Ask", icon: MessageCircleQuestion, cmd: { type: "assistant" } },
+  { id: "book", label: "Book a 30-min call", hint: "Call", icon: CalendarClock, cmd: { type: "book" } },
+  { id: "cv", label: "Download CV (PDF)", hint: "CV", icon: Download, cmd: { type: "cv" } },
   { id: "github", label: "Open GitHub", hint: "Link", icon: ExternalLink, cmd: { type: "open", target: "github" } },
   { id: "linkedin", label: "Open LinkedIn", hint: "Link", icon: ExternalLink, cmd: { type: "open", target: "linkedin" } },
   { id: "email", label: "Email David", hint: "Contact", icon: AtSign, cmd: { type: "open", target: "email" } },

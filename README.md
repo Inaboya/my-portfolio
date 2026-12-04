@@ -66,6 +66,17 @@ to touch components for content changes. The "Ask about David" answers are
 written by hand in `src/lib/answers.ts` — update those too when the résumé
 changes.
 
+## SEO
+
+- `npm run build` **pre-renders** the whole page to static HTML
+  (`src/entry-server.tsx` + `scripts/prerender.mjs`), so search engines and
+  link previews see the full content without running JavaScript.
+- `index.html` holds the title, description, canonical URL, Open Graph/Twitter
+  tags and JSON-LD structured data (`ProfilePage` + `Person`).
+- `public/robots.txt` and a build-generated `sitemap.xml` point crawlers at
+  `https://david-momoh.vercel.app/`. If the domain changes, update it in
+  `index.html`, `public/robots.txt` and `scripts/prerender.mjs`.
+
 ## Deploying
 
 The site is fully static. `npm run build` outputs `dist/`, which deploys to

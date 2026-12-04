@@ -27,3 +27,6 @@ yarn.lock
 
 # local secrets
 .env
+
+# build-time prerender bundle
+/dist-ssr

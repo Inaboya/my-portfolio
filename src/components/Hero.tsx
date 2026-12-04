@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, MessageCircleQuestion, Mic } from "lucide-react";
+import { ArrowRight, CalendarClock, Download, MessageCircleQuestion, Mic } from "lucide-react";
 import { heroStats, profile } from "../data";
 import { getTopic, suggestedTopicIds } from "../lib/answers";
 import { prefersReducedMotion, useUI } from "../context/UIContext";
@@ -10,7 +10,8 @@ const heroQuestions = suggestedTopicIds
   .filter((q): q is string => !!q);
 
 function CountUp({ to, suffix }: { to: number; suffix: string }) {
-  const [n, setN] = useState(() => (prefersReducedMotion() ? to : 0));
+  // Pre-rendered HTML (and crawlers) get the final number; browsers count up.
+  const [n, setN] = useState(() => (typeof window === "undefined" || prefersReducedMotion() ? to : 0));
   const ref = useRef<HTMLSpanElement>(null);
   const decimals = Number.isInteger(to) ? 0 : 1;
 
@@ -45,7 +46,7 @@ function CountUp({ to, suffix }: { to: number; suffix: string }) {
 }
 
 export default function Hero() {
-  const { openAssistant, scrollToSection } = useUI();
+  const { openAssistant, openBooking, scrollToSection } = useUI();
 
   return (
     <section id="top" className="relative overflow-hidden">
@@ -87,19 +88,31 @@ export default function Hero() {
           </p>
 
           <div className="mt-2 flex flex-wrap items-center gap-3 font-mono text-sm animate-rise [animation-delay:320ms]">
-            <a
-              href={`mailto:${profile.email}`}
+            <button
+              onClick={openBooking}
               className="group inline-flex items-center gap-2 rounded bg-green px-5 py-3 font-semibold text-ink transition-all duration-200 hover:bg-green/90 hover:shadow-[0_0_24px_rgba(62,207,142,0.35)] active:scale-[0.98]"
             >
-              Get in touch
+              <CalendarClock size={15} />
+              Book a 30-min call
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-            </a>
+            </button>
             <button
               onClick={() => scrollToSection("positions")}
               className="inline-flex items-center gap-1.5 rounded border border-line/80 bg-white/[0.01] px-5 py-3 text-text transition-all duration-200 hover:border-green/80 hover:bg-green/5 hover:text-green active:scale-[0.98]"
             >
               See shipped work
             </button>
+            <a
+              href={profile.cv}
+              download="David_Momoh_CV.pdf"
+              className="inline-flex items-center gap-2 rounded border border-amber/40 bg-amber/5 px-5 py-3 text-amber transition-all duration-200 hover:border-amber hover:bg-amber/10 active:scale-[0.98]"
+            >
+              <Download size={15} />
+              Download CV
+            </a>
+            <a href={`mailto:${profile.email}`} className="px-2 py-3 text-muted transition-colors hover:text-green">
+              Email ↗
+            </a>
             <a
               href={`https://${profile.github}`}
               target="_blank"

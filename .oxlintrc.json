@@ -15,6 +15,7 @@
     ]
   },
   "ignorePatterns": [
-    "dist/**"
+    "dist/**",
+    "dist-ssr/**"
   ]
 }

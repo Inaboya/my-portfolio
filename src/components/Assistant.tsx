@@ -38,7 +38,9 @@ export default function Assistant() {
   const [pendingReply, setPendingReply] = useState<{ text: string; related: string[] } | null>(null);
   const thinking = pendingReply !== null;
   // Answers are read aloud automatically; muting is remembered across visits.
-  const [speakReplies, setSpeakReplies] = useState(() => localStorage.getItem(MUTE_KEY) !== "1");
+  const [speakReplies, setSpeakReplies] = useState(
+    () => typeof localStorage === "undefined" || localStorage.getItem(MUTE_KEY) !== "1",
+  );
   const speakRef = useRef(speakReplies);
   useEffect(() => {
     speakRef.current = speakReplies;

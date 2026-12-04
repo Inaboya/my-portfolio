@@ -10,6 +10,7 @@ import Footer from "./components/Footer";
 import Assistant from "./components/Assistant";
 import VoiceControl from "./components/VoiceControl";
 import CommandPalette from "./components/CommandPalette";
+import BookingModal from "./components/BookingModal";
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
         <VoiceControl />
         <Assistant />
         <CommandPalette />
+        <BookingModal />
       </div>
     </UIProvider>
   );

@@ -8,6 +8,8 @@ const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\)|\*[^*\s][^*]*\*|htt
 
 function safeHref(url: string): string | null {
   if (/^mailto:/i.test(url)) return url;
+  if (/^\/(?!\/)/.test(url)) return url; // same-site path, e.g. the CV PDF
+  if (/^#[\w-]+$/.test(url)) return url; // in-page link, e.g. #book
   try {
     const u = new URL(url);
     return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
@@ -17,12 +19,14 @@ function safeHref(url: string): string | null {
 }
 
 function link(href: string, label: ReactNode, key: number) {
-  const external = !href.startsWith("mailto:");
+  const external = /^https?:/i.test(href);
+  const file = /\.pdf$/i.test(href);
   return (
     <a
       key={key}
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      {...(file ? { download: href.split("/").pop() } : {})}
       className="text-green underline decoration-green/40 underline-offset-2 hover:decoration-green"
     >
       {label}

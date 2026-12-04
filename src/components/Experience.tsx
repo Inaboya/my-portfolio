@@ -26,7 +26,9 @@ const COLLAPSED_COUNT = 4;
 
 export default function Experience() {
   const [showAll, setShowAll] = useState(false);
-  const visible = showAll ? experience : experience.slice(0, COLLAPSED_COUNT);
+  // Every role stays in the HTML (so search engines index the full history);
+  // older ones are just visually collapsed until expanded.
+  const lastShown = showAll ? experience.length - 1 : Math.min(COLLAPSED_COUNT, experience.length) - 1;
 
   return (
     <section id="log" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16 md:py-24">
@@ -37,8 +39,13 @@ export default function Experience() {
       />
 
       <ol className="relative flex flex-col border-l border-line/60 md:ml-[248px]">
-        {visible.map((role, i) => (
-          <Reveal as="li" key={role.ticker} delay={Math.min(i, 3) * 60} className="group relative pb-12 pl-8 last:pb-0 md:pl-10">
+        {experience.map((role, i) => (
+          <Reveal
+            as="li"
+            key={role.ticker}
+            delay={Math.min(i, 3) * 60}
+            className={`group relative pl-8 md:pl-10 ${i === lastShown ? "pb-0" : "pb-12"} ${i > lastShown ? "hidden" : ""}`}
+          >
             {/* Timeline node */}
             <span
               className={`absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-ink ${

@@ -1,5 +1,5 @@
 import { useEffect, useState, type MouseEvent } from "react";
-import { Command, Menu, MessageCircleQuestion, X } from "lucide-react";
+import { CalendarClock, Command, Download, Menu, MessageCircleQuestion, X } from "lucide-react";
 import { profile, sections } from "../data";
 import { useUI } from "../context/UIContext";
 import { useActiveSection, useScrollProgress } from "../hooks/useActiveSection";
@@ -9,9 +9,9 @@ const navSections = sections.filter((s) => s.id !== "top" && s.id !== "contact")
 export default function Nav() {
   const active = useActiveSection();
   const progress = useScrollProgress();
-  const { scrollToSection, setPaletteOpen, openAssistant } = useUI();
+  const { scrollToSection, setPaletteOpen, openAssistant, openBooking } = useUI();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isMac] = useState(() => /Mac|iPhone|iPad/.test(navigator.userAgent));
+  const [isMac] = useState(() => typeof navigator === "undefined" || /Mac|iPhone|iPad/.test(navigator.userAgent));
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -72,6 +72,21 @@ export default function Nav() {
             {isMac ? <Command size={12} /> : <span>Ctrl</span>}
             <span>K</span>
           </button>
+          <a
+            href={profile.cv}
+            download="David_Momoh_CV.pdf"
+            className="hidden items-center gap-1.5 rounded border border-line/80 px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:border-amber/60 hover:text-amber sm:inline-flex"
+          >
+            <Download size={13} />
+            <span>CV</span>
+          </a>
+          <button
+            onClick={openBooking}
+            className="hidden items-center gap-1.5 rounded bg-green px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-ink transition-all duration-200 hover:bg-green/90 hover:shadow-[0_0_15px_rgba(62,207,142,0.35)] active:scale-[0.98] lg:inline-flex"
+          >
+            <CalendarClock size={13} />
+            <span>Book a call</span>
+          </button>
           <button
             onClick={() => openAssistant()}
             className="inline-flex items-center gap-1.5 rounded border border-green/30 bg-green/5 px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-green transition-all duration-200 hover:border-green hover:bg-green hover:text-ink active:scale-[0.98]"
@@ -106,6 +121,29 @@ export default function Nav() {
                 </a>
               </li>
             ))}
+            <li className="mt-1 border-t border-line/60 pt-1">
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  openBooking();
+                }}
+                className="flex w-full items-center justify-between py-3 uppercase text-green"
+              >
+                Book a 30-min call
+                <CalendarClock size={15} />
+              </button>
+            </li>
+            <li>
+              <a
+                href={profile.cv}
+                download="David_Momoh_CV.pdf"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-between py-3 text-amber"
+              >
+                Download CV
+                <Download size={15} />
+              </a>
+            </li>
           </ul>
         </div>
       )}

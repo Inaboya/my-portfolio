@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { SectionId } from "../data";
 
 type ProjectFilter = string; // "All" or a project tag
@@ -9,11 +9,14 @@ type UIState = {
   /** Wrapped in an object so asking the same text twice is still a new request. */
   pendingQuestion: { text: string } | null;
   paletteOpen: boolean;
+  bookingOpen: boolean;
   projectFilter: ProjectFilter;
   openAssistant: (question?: string) => void;
   closeAssistant: () => void;
   clearPendingQuestion: () => void;
   setPaletteOpen: (open: boolean) => void;
+  openBooking: () => void;
+  closeBooking: () => void;
   setProjectFilter: (filter: ProjectFilter) => void;
   scrollToSection: (id: SectionId) => void;
 };
@@ -24,6 +27,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [pendingQuestion, setPendingQuestion] = useState<{ text: string } | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<ProjectFilter>("All");
 
   const openAssistant = useCallback((question?: string) => {
@@ -34,6 +38,26 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const closeAssistant = useCallback(() => setAssistantOpen(false), []);
 
   const clearPendingQuestion = useCallback(() => setPendingQuestion(null), []);
+
+  const openBooking = useCallback(() => {
+    setPaletteOpen(false);
+    setBookingOpen(true);
+  }, []);
+  const closeBooking = useCallback(() => setBookingOpen(false), []);
+
+  // Shareable deep link: /#book opens the booking modal (also used by links
+  // inside "Ask about David" answers).
+  useEffect(() => {
+    const check = () => {
+      if (location.hash === "#book") {
+        setBookingOpen(true);
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    };
+    check();
+    window.addEventListener("hashchange", check);
+    return () => window.removeEventListener("hashchange", check);
+  }, []);
 
   const scrollToSection = useCallback((id: SectionId) => {
     const el = document.getElementById(id);
@@ -47,15 +71,30 @@ export function UIProvider({ children }: { children: ReactNode }) {
       assistantOpen,
       pendingQuestion,
       paletteOpen,
+      bookingOpen,
       projectFilter,
       openAssistant,
       closeAssistant,
       clearPendingQuestion,
       setPaletteOpen,
+      openBooking,
+      closeBooking,
       setProjectFilter,
       scrollToSection,
     }),
-    [assistantOpen, pendingQuestion, paletteOpen, projectFilter, openAssistant, closeAssistant, clearPendingQuestion, scrollToSection],
+    [
+      assistantOpen,
+      pendingQuestion,
+      paletteOpen,
+      bookingOpen,
+      projectFilter,
+      openAssistant,
+      closeAssistant,
+      clearPendingQuestion,
+      openBooking,
+      closeBooking,
+      scrollToSection,
+    ],
   );
 
   return <UIContext.Provider value={value}>{children}</UIContext.Provider>;

@@ -13,7 +13,7 @@ export default function Reveal({
   className?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const [shown, setShown] = useState(() => !("IntersectionObserver" in window));
+  const [shown, setShown] = useState(() => typeof window !== "undefined" && !("IntersectionObserver" in window));
 
   useEffect(() => {
     const el = ref.current;

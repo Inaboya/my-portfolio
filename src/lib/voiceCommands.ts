@@ -6,6 +6,8 @@ export type VoiceCommand =
   | { type: "step"; direction: "next" | "previous" }
   | { type: "filter"; tag: string }
   | { type: "open"; target: "github" | "linkedin" | "email" }
+  | { type: "cv" }
+  | { type: "book" }
   | { type: "assistant"; question?: string }
   | { type: "close" }
   | { type: "palette" }
@@ -35,6 +37,16 @@ export function parseVoiceCommand(raw: string): VoiceCommand {
   if (ask) return { type: "assistant", question: ask[1] ? `Tell me about ${ask[2]}` : ask[2] };
 
   if (/^(help|what can i say|what can i do|commands|show commands|voice commands)$/.test(text)) return { type: "help" };
+
+  // "book a call", "schedule a meeting with David", "can I book a call?"
+  if (/\b(book|schedule|set up|arrange)\b.*\b(call|meeting|chat|interview|time|slot)\b|\b(calendar|booking)\b/.test(text)) {
+    return { type: "book" };
+  }
+
+  // "download his CV", "can I get the résumé?" — checked before questions.
+  if (/\b(download|get|save|grab|send|open|view|see|show)\b.*\b(cv|resume|résumé)\b|^(cv|resume|résumé)$/.test(text)) {
+    return { type: "cv" };
+  }
 
   // Anything phrased as a question goes to the assistant — checked before the
   // keyword matches so "what skills does David have?" isn't read as "go to skills".
@@ -77,6 +89,8 @@ export const voiceHelp: { phrase: string; does: string }[] = [
   { phrase: "Scroll down / up", does: "Scroll by most of a screen" },
   { phrase: "Next / previous section", does: "Step through the page" },
   { phrase: "Show fintech projects", does: `Filter projects (${projectTags.join(", ")}, all)` },
+  { phrase: "Book a call", does: "Book a 30-minute call with David" },
+  { phrase: "Download CV", does: "Download David's CV as a PDF" },
   { phrase: "Open GitHub", does: "Open GitHub, LinkedIn or email" },
   { phrase: "Is David open to remote work?", does: "Questions get instant answers from his résumé" },
   { phrase: "Ask about David / close", does: "Show or hide the questions panel" },

@@ -11,6 +11,13 @@ export const profile = {
   linkedin: "linkedin.com/in/david-momoh-17ab3518b",
   github: "github.com/Inaboya",
   site: "david-momoh.vercel.app",
+  /**
+   * Cal.com booking page for 30-minute calls, e.g. "https://cal.com/david-momoh/30min".
+   * Leave empty to fall back to an email draft until it's set up.
+   */
+  booking: "https://cal.com/david-momoh-e5gaob/30min",
+  /** Served from public/. Replace that file to update the CV. */
+  cv: "/David_Momoh_CV.pdf",
   availability:
     "Open to remote senior full-stack roles — Lagos-based (UTC+1) with full overlap with UK and European business hours.",
   summary:

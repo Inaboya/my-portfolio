@@ -180,7 +180,7 @@ Tools: Node.js, NestJS, Express, Laravel, REST, GraphQL, message queues.`,
   {
     id: "experience",
     question: "Where has David worked?",
-    keywords: ["worked", "companies", "company", "employers", "employer", "career", "history", "experience", "previous", "past", "roles", "resume", "cv"],
+    keywords: ["worked", "companies", "company", "employers", "employer", "career", "history", "experience", "previous", "past", "roles"],
     answer: experience
       .map((r) => `- **${r.company}** — ${r.role} (${r.start} – ${r.end})`)
       .join("\n"),
@@ -204,8 +204,8 @@ Tools: Node.js, NestJS, Express, Laravel, REST, GraphQL, message queues.`,
     id: "availability",
     question: "Is David available for new roles?",
     keywords: ["available", "availability", "open", "new role", "new roles", "looking", "hiring", "hire", "job search", "opportunities", "notice", "start"],
-    answer: `Yes — he's open to **senior full-stack roles**, especially remote ones and in fintech or capital markets. The best way to start a conversation is email: ${contact}`,
-    related: ["remote", "contact", "strengths"],
+    answer: `Yes — he's open to **senior full-stack roles**, especially remote ones and in fintech or capital markets. The quickest way to talk is to [book a 30-minute call](#book), or email: ${contact}`,
+    related: ["book", "remote", "contact"],
   },
   {
     id: "leadership",
@@ -259,10 +259,24 @@ Tools: Node.js, NestJS, Express, Laravel, REST, GraphQL, message queues.`,
     related: ["databases", "learning", "leadership"],
   },
   {
+    id: "book",
+    question: "Can I book a call with David?",
+    keywords: ["book", "booking", "schedule", "call", "meeting", "meet", "calendar", "chat", "slot", "appointment", "interview", "zoom", "meet up"],
+    answer: `Yes — [book a 30-minute call](#book) straight from his calendar. Times show in your timezone; David is in Lagos (${profile.timezone}), with full overlap with UK and European hours.`,
+    related: ["availability", "remote", "cv"],
+  },
+  {
+    id: "cv",
+    question: "Can I download David's CV?",
+    keywords: ["cv", "resume", "résumé", "download", "pdf", "curriculum"],
+    answer: `Yes — [download David's CV (PDF)](${profile.cv}). It covers his full experience, skills and selected live products on two pages.`,
+    related: ["experience", "availability", "contact"],
+  },
+  {
     id: "contact",
     question: "How can I contact David?",
     keywords: ["contact", "email", "reach", "phone", "call", "linkedin", "github", "message", "talk", "connect", "get in touch", "interview"],
-    answer: `Email is best: ${contact}
+    answer: `[Book a 30-minute call](#book), or email: ${contact}
 
 You can also call **${profile.phone}** (Lagos, UTC+1).`,
     related: ["availability", "remote", "summary"],

@@ -1,4 +1,19 @@
+import { CalendarClock } from "lucide-react";
 import { profile } from "../data";
+import { useUI } from "../context/UIContext";
+
+function BookButton() {
+  const { openBooking } = useUI();
+  return (
+    <button
+      onClick={openBooking}
+      className="inline-flex items-center gap-2 rounded bg-green px-6 py-3.5 font-mono text-sm font-semibold text-ink transition-all duration-200 hover:bg-green/90 hover:shadow-[0_0_20px_rgba(62,207,142,0.3)] active:scale-[0.98]"
+    >
+      <CalendarClock size={16} />
+      Book a 30-min call
+    </button>
+  );
+}
 
 export default function Footer() {
   return (
@@ -19,16 +34,19 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Primary Action Button */}
+          {/* Primary actions */}
+          <div className="flex flex-wrap items-center gap-3">
+          <BookButton />
           <a
             href={`mailto:${profile.email}`}
-            className="group relative inline-flex w-fit items-center gap-3 overflow-hidden rounded bg-green px-6 py-3.5 font-mono text-sm font-semibold text-ink transition-all duration-200 hover:bg-green/90 hover:shadow-[0_0_20px_rgba(34,197,94,0.25)] active:scale-[0.98]"
+            className="group relative inline-flex w-fit items-center gap-3 overflow-hidden rounded border border-line/80 px-6 py-3.5 font-mono text-sm text-text transition-all duration-200 hover:border-green/60 hover:text-green active:scale-[0.98]"
           >
             <span>{profile.email}</span>
             <span className="transition-transform duration-200 group-hover:translate-x-1">
               →
             </span>
           </a>
+          </div>
         </div>
 
         {/* Bottom Metadata & Links Bar */}
@@ -42,6 +60,13 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-5">
+            <a
+              href={profile.cv}
+              download="David_Momoh_CV.pdf"
+              className="transition-colors duration-150 hover:text-green"
+            >
+              CV ↓
+            </a>
             <a
               href={`https://${profile.github}`}
               target="_blank"

@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { profile, sections } from "../data";
 import { prefersReducedMotion, useUI } from "../context/UIContext";
 import type { VoiceCommand } from "../lib/voiceCommands";
+import { downloadCv } from "../lib/downloadCv";
 
 const links = {
   github: `https://${profile.github}`,
@@ -54,6 +55,12 @@ export function useCommandRunner(handlers: { onHelp?: () => void } = {}) {
             else window.location.href = links[cmd.target];
           }
           return `Opening ${cmd.target === "github" ? "GitHub" : cmd.target === "linkedin" ? "LinkedIn" : "email"}`;
+        case "book":
+          ui.openBooking();
+          return "Opening David's calendar";
+        case "cv":
+          downloadCv();
+          return "Downloading David's CV";
         case "assistant":
           ui.setPaletteOpen(false);
           ui.openAssistant(cmd.question);
