@@ -1,16 +1,24 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowUp, MessageCircleQuestion, Mic, RotateCcw, Square, Volume2, VolumeX, X } from "lucide-react";
 import { useUI } from "../context/UIContext";
 import { useSpeechRecognition } from "../hooks/useSpeechRecognition";
 import { answerQuestion, getTopic, suggestedTopicIds, topics, type Topic } from "../lib/answers";
 import { Markdown } from "../lib/markdown";
 import { stripMarkdown } from "../lib/stripMarkdown";
-import { primeVoices, speakText } from "../lib/voice";
+import {
+  getVoiceStatus,
+  preloadNaturalVoice,
+  primeVoices,
+  speakText,
+  stopSpeaking,
+  subscribeVoiceStatus,
+} from "../lib/voice";
 
 type Message = { role: "user" | "assistant"; content: string; related?: string[] };
 
 const STORAGE_KEY = "dm-ask-chat";
-const MUTE_KEY = "dm-ask-muted";
+// Older versions remembered "muted" across visits; clear that so sound is on.
+const LEGACY_MUTE_KEY = "dm-ask-muted";
 const suggested = suggestedTopicIds.map((id) => getTopic(id)).filter((t): t is Topic => !!t);
 
 function loadHistory(): Message[] {
@@ -37,10 +45,8 @@ export default function Assistant() {
   // The reply being "typed"; delivered after a short beat by the effect below.
   const [pendingReply, setPendingReply] = useState<{ text: string; related: string[] } | null>(null);
   const thinking = pendingReply !== null;
-  // Answers are read aloud automatically; muting is remembered across visits.
-  const [speakReplies, setSpeakReplies] = useState(
-    () => typeof localStorage === "undefined" || localStorage.getItem(MUTE_KEY) !== "1",
-  );
+  // Answers are read aloud automatically. Mute only lasts for the current visit.
+  const [speakReplies, setSpeakReplies] = useState(true);
   const speakRef = useRef(speakReplies);
   useEffect(() => {
     speakRef.current = speakReplies;
@@ -50,7 +56,8 @@ export default function Assistant() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const speech = useSpeechRecognition();
-  const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
+  const canSpeak = typeof window !== "undefined" && ("speechSynthesis" in window || "AudioContext" in window);
+  const voice = useSyncExternalStore(subscribeVoiceStatus, getVoiceStatus, getVoiceStatus);
 
   useEffect(() => {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
@@ -61,7 +68,20 @@ export default function Assistant() {
     if (assistantOpen) inputRef.current?.focus();
   }, [assistantOpen]);
 
-  useEffect(() => primeVoices(), []);
+  useEffect(() => {
+    primeVoices();
+    try {
+      localStorage.removeItem(LEGACY_MUTE_KEY);
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+
+  // Opening the panel (with sound on) starts downloading the natural voice in
+  // the background, so it's usually ready by the first or second answer.
+  useEffect(() => {
+    if (assistantOpen && speakReplies) preloadNaturalVoice();
+  }, [assistantOpen, speakReplies]);
 
   useEffect(() => {
     if (!pendingReply) return;
@@ -76,7 +96,7 @@ export default function Assistant() {
 
   // Stop talking when the panel closes.
   useEffect(() => {
-    if (!assistantOpen && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (!assistantOpen) stopSpeaking();
   }, [assistantOpen]);
 
   const send = useCallback(
@@ -124,7 +144,7 @@ export default function Assistant() {
   };
 
   const reset = () => {
-    window.speechSynthesis?.cancel();
+    stopSpeaking();
     setPendingReply(null);
     setMessages([]);
     setBrowseAll(false);
@@ -169,7 +189,11 @@ export default function Assistant() {
           </span>
           <div>
             <h2 className="font-display text-sm font-semibold text-text">Ask about David</h2>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-muted">Instant answers from his résumé</p>
+            <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+              {speakReplies && voice.loading
+                ? `Loading natural voice… ${voice.progress}%`
+                : "Instant answers from his résumé"}
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-1 text-muted">
@@ -177,8 +201,7 @@ export default function Assistant() {
             <button
               onClick={() => {
                 const next = !speakReplies;
-                if (!next) window.speechSynthesis.cancel();
-                localStorage.setItem(MUTE_KEY, next ? "0" : "1");
+                if (!next) stopSpeaking();
                 setSpeakReplies(next);
               }}
               aria-pressed={speakReplies}

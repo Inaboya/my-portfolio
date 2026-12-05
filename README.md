@@ -10,7 +10,12 @@ grid for skills.
 - **Ask about David** — a chat-style panel that answers visitors' questions
   instantly from a curated question bank built from the résumé
   (`src/lib/answers.ts`). Runs fully in the browser — no API or cost. Supports
-  voice input, follow-up suggestions, and reading answers aloud.
+  voice input, follow-up suggestions, and reads answers aloud automatically.
+- **Natural voice** — answers are spoken by [Kokoro](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)
+  (open-source neural TTS, "Michael" voice) running in the browser on WebGPU
+  in a Web Worker (`src/workers/tts.worker.ts`). Desktop browsers with WebGPU
+  download the model once (~326 MB, cached); phones, data-saver connections
+  and other browsers use the system's male voice (`src/lib/voice.ts`).
 - **Voice navigation** — press **M** (or tap the mic) and say things like
   "go to projects", "show fintech projects", "scroll down", "open GitHub", or
   ask a question ("is David open to remote work?"). Uses the browser's Web
