@@ -279,6 +279,22 @@ export const projects: Project[] = [
     tag: "Product",
     url: "https://reports.247comcare.com/",
   },
+  {
+    name: "Rejicakery and Creamz",
+    stack: "React, Tailwind CSS, Web Speech API",
+    description:
+      "Online ordering site for a Lagos bakery: a one-minute booking flow for cakes, pastries and small chops confirmed on WhatsApp, a voice-enabled \"Ask Reji\" assistant, and local-business SEO.",
+    tag: "Small Business",
+    url: "https://rejicakeryandcreamz.vercel.app/",
+  },
+  {
+    name: "PJ BarberShop",
+    stack: "React, Tailwind CSS, Supabase, Web Speech API",
+    description:
+      "Booking site for a barbershop in Sangotedo, Ajah: online chair and home-service booking with WhatsApp confirmation, a voice-enabled \"Ask PJ\" assistant, and local SEO for Lagos search.",
+    tag: "Small Business",
+    url: "https://pjbarbershop.vercel.app/",
+  },
 ];
 
 export const courses = [

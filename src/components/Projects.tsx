@@ -9,6 +9,7 @@ const tagStyles: Record<string, string> = {
   Fintech: "border-green/30 bg-green/10 text-green",
   Agritech: "border-amber/30 bg-amber/10 text-amber",
   Product: "border-text/20 bg-text/5 text-text",
+  "Small Business": "border-rose-400/30 bg-rose-400/10 text-rose-300",
 };
 
 const filters = ["All", ...Array.from(new Set(projects.map((p) => p.tag)))];

@@ -224,7 +224,10 @@ Tools: Node.js, NestJS, Express, Laravel, REST, GraphQL, message queues.`,
   {
     id: "projects",
     question: "What are his best projects?",
-    keywords: ["projects", "project", "built", "build", "shipped", "products", "portfolio", "apps", "live", "examples", "show me"],
+    keywords: [
+      "projects", "project", "built", "build", "shipped", "products", "portfolio", "apps", "live", "examples", "show me",
+      "small business", "bakery", "barber", "barbershop", "freelance", "client sites", "websites",
+    ],
     answer: `Live products he's built:
 
 - [NASD Mobile App](https://play.google.com/store/apps/details?id=com.nasd) — OTC trading for 5,000+ investors
@@ -232,7 +235,9 @@ Tools: Node.js, NestJS, Express, Laravel, REST, GraphQL, message queues.`,
 - [E-Mandate Portal](https://nasdotcng.com/e_mandate/) — 50,000+ dividend mandates a year
 - [NASDeP](https://nasdep.com/) — SME ↔ investor discovery, $2M+ facilitated
 - [SALT](https://salt.releaf.ng/) — logistics for 2,000+ farmers
-- [Scratch and Play](https://scratchandplayng.com) — rewards platform, 10K+ daily interactions`,
+- [Scratch and Play](https://scratchandplayng.com) — rewards platform, 10K+ daily interactions
+- [Rejicakery and Creamz](https://rejicakeryandcreamz.vercel.app/) — bakery ordering site with WhatsApp booking and a voice assistant
+- [PJ BarberShop](https://pjbarbershop.vercel.app/) — barbershop booking site with home-service booking and a voice assistant`,
     related: ["fintech", "mobile", "agritech"],
   },
   {
